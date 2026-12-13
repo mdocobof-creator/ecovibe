@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECOVIBE | Tiralalahilacha</title>
+<style>
+:root{--green:#263d30;--green2:#526d58;--sage:#dce4d6;--cream:#f3efe4;--ink:#243329;--gold:#b59b68}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Georgia,'Times New Roman',serif;background:var(--green);color:var(--ink)}
+body{overflow:hidden}.deck{height:100svh;position:relative;background:var(--cream)}
+.slide{position:absolute;inset:0;display:none;overflow:auto;animation:enter .55s ease both}.slide.active{display:grid}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cover{background:linear-gradient(90deg,rgba(22,39,29,.82),rgba(22,39,29,.22)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85') center/cover;color:#fff;align-items:center;padding:8vw}
+.cover .inner{max-width:760px}.brand{font:11px Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase}.cover h1{font-size:clamp(72px,14vw,170px);font-weight:400;letter-spacing:.08em;line-height:.8;margin:28px 0}.cover h2{font:13px Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase}.cover p{font-size:clamp(18px,2.4vw,25px);line-height:1.55;max-width:540px}
+.content{grid-template-columns:1fr 1fr;min-height:100%;background:var(--cream)}.content .copy{padding:clamp(34px,7vw,100px);display:flex;flex-direction:column;justify-content:center}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--green2)}h2{font-size:clamp(38px,6vw,76px);font-weight:400;line-height:1.02;color:var(--green);margin:18px 0 24px}.copy p{font-size:clamp(17px,1.8vw,21px);line-height:1.7;max-width:600px}.visual{min-height:55vh;background-size:cover;background-position:center}.visual.fabric{background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1300&q=85')}.visual.material{background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1300&q=85')}.visual.gallery{background-image:url('https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1300&q=85')}.visual.runway{background-image:url('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1300&q=85')}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.pill{border:1px solid #bdc9b8;padding:18px}.pill b{display:block;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--green2);margin-bottom:8px}.pill span{font-size:17px;line-height:1.4}
+.event{background:var(--green);color:var(--cream);padding:clamp(35px,8vw,110px);display:flex;flex-direction:column;justify-content:center}.event .eyebrow{color:#cbd8c8}.event h2{color:#fff}.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:35px 0}.event-card{border:1px solid #728575;padding:22px}.event-card b{display:block;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#cbd8c8;margin-bottom:12px}.event-card span{font-size:18px;line-height:1.5}.event p{font-size:18px;line-height:1.7;max-width:700px}
+.end{background:linear-gradient(rgba(29,52,37,.72),rgba(29,52,37,.85)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;text-align:center;place-content:center;padding:30px}.end h2{color:white;font-size:clamp(48px,9vw,110px);margin:20px}.end p{font-size:20px;line-height:1.7}
+.nav{position:fixed;z-index:10;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;background:rgba(31,52,39,.92);padding:9px 13px;border:1px solid rgba(255,255,255,.25);border-radius:40px;color:white;font:11px Arial,sans-serif;letter-spacing:.12em}
+.nav button{border:0;background:transparent;color:white;font-size:21px;cursor:pointer;padding:3px 8px}.nav button:disabled{opacity:.3}.counter{min-width:42px;text-align:center}
+.progress{position:fixed;z-index:11;top:0;left:0;height:3px;background:var(--gold);width:20%;transition:width .3s}
+.hint{position:absolute;bottom:95px;left:8vw;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.8}
+@media(max-width:700px){body{overflow:hidden}.content{grid-template-columns:1fr;grid-template-rows:42vh auto}.content .copy{padding:30px 25px 100px}.visual{min-height:42vh}.event-grid{grid-template-columns:1fr}.event{overflow:auto;padding:35px 25px 100px}.cover{padding:28px}.hint{left:28px}.split{grid-template-columns:1fr 1fr}.pill{padding:12px}.pill span{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="progress" id="progress"></div>
+<section class="slide cover active">
+ <div class="inner">
+  <div class="brand">Tiralalahilacha presenta</div>
+  <h1>ECOVIBE</h1>
+  <h2>The future is sustainable</h2>
+  <p>Una nueva colección. Una nueva forma de vestir. Un futuro más responsable.</p>
+ </div>
+ <div class="hint">Desliza o utiliza las flechas para descubrir</div>
+</section>
+<section class="slide content">
+ <div class="copy">
+  <div class="eyebrow">01 / La colección</div>
+  <h2>Vístete de cambio.</h2>
+  <p>EcoVibe es una colección de moda ética y sostenible, diseñada exclusivamente con materiales reciclados y orgánicos.</p>
+  <p>Una propuesta que une diseño, identidad y respeto por el medio ambiente. Porque vestir bien también puede significar elegir mejor.</p>
+ </div>
+ <div class="visual fabric" role="img" aria-label="Editorial de moda"></div>
+</section>
+<section class="slide content">
+ <div class="visual material" role="img" aria-label="Texturas y materiales"></div>
+ <div class="copy">
+  <div class="eyebrow">02 / Nuestra filosofía</div>
+  <h2>El valor está en lo que cuidamos.</h2>
+  <p>Creemos en una moda que mira al futuro: materiales con una nueva vida, decisiones más conscientes y prendas creadas desde el respeto.</p>
+  <div class="split">
+   <div class="pill"><b>Materiales</b><span>Reciclados y orgánicos</span></div>
+   <div class="pill"><b>Compromiso</b><span>Moda ética y responsable</span></div>
+  </div>
+ </div>
+</section>
+<section class="slide content">
+ <div class="copy">
+  <div class="eyebrow">03 / El encuentro</div>
+  <h2>Una experiencia para descubrir.</h2>
+  <p>La presentación de EcoVibe tendrá lugar en una galería de arte moderno, con una instalación de jardín vertical que conecta la moda con la naturaleza.</p>
+  <p>Un espacio para conocer la colección, compartir ideas y celebrar nuevas formas de crear.</p>
+ </div>
+ <div class="visual gallery" role="img" aria-label="Galería de arte contemporáneo"></div>
+</section>
+<section class="slide content">
+ <div class="visual runway" role="img" aria-label="Desfile de moda"></div>
+ <div class="copy">
+  <div class="eyebrow">04 / Lo que vivirás</div>
+  <h2>Moda, arte y conexión.</h2>
+  <div class="split">
+   <div class="pill"><b>Música</b><span>Actuación en directo</span></div>
+   <div class="pill"><b>Explora</b><span>Estaciones interactivas</span></div>
+   <div class="pill"><b>Desfile</b><span>Moda sostenible</span></div>
+   <div class="pill"><b>Brindis</b><span>Productos nacionales</span></div>
+  </div>
+ </div>
+</section>
+<section class="slide event">
+ <div class="eyebrow">05 / Guarda la fecha</div>
+ <h2>Nos encontramos<br>en Madrid.</h2>
+ <div class="event-grid">
+  <div class="event-card"><b>Fecha</b><span>15 de diciembre</span></div>
+  <div class="event-card"><b>Hora</b><span>19:00 h</span></div>
+  <div class="event-card"><b>Lugar</b><span>Galería Sabrina Amrani<br>Sallaberry, 52 · Madrid</span></div>
+ </div>
+ <p>Un encuentro dirigido a influencers, prensa especializada y clientes premium comprometidos con la moda ecológica y sostenible.</p>
+</section>
+<section class="slide end">
+ <div class="brand">Tiralalahilacha · EcoVibe</div>
+ <h2>VISTE<br>EL CAMBIO.</h2>
+ <p>La moda del futuro empieza contigo.<br>Te esperamos el 15 de diciembre a las 19:00 h.</p>
+ <div class="brand">THE FUTURE IS SUSTAINABLE</div>
+</section>
+</div>
+<div class="nav">
+ <button id="prev" aria-label="Anterior">‹</button>
+ <span class="counter" id="counter">01 / 07</span>
+ <button id="next" aria-label="Siguiente">›</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const counter=document.getElementById('counter'),progress=document.getElementById('progress');
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1}
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
+let startX=0;document.addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>55)show(current+(dx<0?1:-1))},{passive:true});
+show(0);
+</script>
+</body></html>
